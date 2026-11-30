@@ -52,4 +52,3 @@ Set `url` in `metadata.json` to the public GitHub repository and use a UUID name
 ./package.sh
 ```
 
-The submission archive is written to `dist/<uuid>.zip` with the extension files at the archive root. Upload that ZIP at <https://extensions.gnome.org/upload/>.
