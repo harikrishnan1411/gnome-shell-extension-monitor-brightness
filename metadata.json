@@ -1,0 +1,7 @@
+{
+  "uuid": "monitor-brightness@harikrishnan1411.github.io",
+  "name": "Monitor Brightness",
+  "description": "Per-display brightness and active refresh rates in the top bar.",
+  "url": "https://github.com/harikrishnan1411/gnome-shell-extension-monitor-brightness",
+  "shell-version": ["51"]
+}

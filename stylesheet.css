@@ -1,0 +1,44 @@
+.monitor-brightness-popup {
+    width: 22em;
+}
+
+.monitor-brightness-popup .popup-menu-content {
+    padding: 0.35em;
+    border-radius: 1.15em;
+}
+
+.monitor-brightness-row {
+    padding: 0.65em 0.8em;
+    spacing: 0.8em;
+}
+
+.monitor-brightness-icon {
+    icon-size: 1.55em;
+    padding-top: 0.1em;
+}
+
+.monitor-brightness-content,
+.monitor-brightness-controls,
+.monitor-brightness-title {
+    spacing: 0.45em;
+}
+
+.monitor-brightness-title {
+    font-weight: bold;
+}
+
+.monitor-brightness-rate,
+.monitor-brightness-percentage,
+.monitor-brightness-status {
+    font-size: 0.88em;
+    font-weight: normal;
+}
+
+.monitor-brightness-percentage {
+    min-width: 2.7em;
+    text-align: right;
+}
+
+.monitor-brightness-status {
+    opacity: 0.8;
+}
