@@ -63,15 +63,15 @@ class DisplayRow {
         this._status = new St.Label({style_class: 'monitor-brightness-status'});
         this._status.clutter_text.ellipsize = Pango.EllipsizeMode.END;
         content.add_child(this._status);
-        this._slider.connect('notify::value', () => {
+        this._sliderValueSignal = this._slider.connect('notify::value', () => {
             this._showPercentage();
             if (!this._syncing)
                 this._setBrightness?.(this._slider.value, !this._dragging);
         });
-        this._slider.connect('drag-begin', () => {
+        this._sliderDragBeginSignal = this._slider.connect('drag-begin', () => {
             this._dragging = true;
         });
-        this._slider.connect('drag-end', () => {
+        this._sliderDragEndSignal = this._slider.connect('drag-end', () => {
             this._dragging = false;
             this._queue?.request(Math.round(this._slider.value * this._maximum), true);
         });
@@ -170,8 +170,26 @@ class DisplayRow {
 
     destroy() {
         this._queue?.stop();
+        this._queue = null;
         this.cancellable.cancel();
+        this._slider.disconnect(this._sliderValueSignal);
+        this._slider.disconnect(this._sliderDragBeginSignal);
+        this._slider.disconnect(this._sliderDragEndSignal);
+        this._percentage.destroy();
+        this._slider.destroy();
+        this._controls.destroy();
+        this._status.destroy();
         this.item.destroy();
+        this._sliderValueSignal = 0;
+        this._sliderDragBeginSignal = 0;
+        this._sliderDragEndSignal = 0;
+        this._setBrightness = null;
+        this._percentage = null;
+        this._slider = null;
+        this._controls = null;
+        this._status = null;
+        this.item = null;
+        this.display = null;
     }
 }
 
@@ -191,7 +209,7 @@ export default class MonitorBrightnessExtension extends Extension {
         this._menu.actor.add_style_class_name('monitor-brightness-popup');
         this._placeholder = new PopupMenu.PopupMenuItem('Reading displays…', {reactive: false});
         this._menu.addMenuItem(this._placeholder);
-        this._menu.connect('open-state-changed', (_menu, open) => {
+        this._menuOpenSignal = this._menu.connect('open-state-changed', (_menu, open) => {
             if (!open || this._layoutRequest)
                 return;
             if (this._displayReadFailed)
@@ -294,6 +312,9 @@ export default class MonitorBrightnessExtension extends Extension {
         this._externalRequest?.cancel();
         this._externalRequest = null;
         this._clearRows();
+        this._menu.disconnect(this._menuOpenSignal);
+        this._menuOpenSignal = 0;
+        this._placeholder.destroy();
         this._button.destroy();
         this._button = null;
         this._menu = null;
